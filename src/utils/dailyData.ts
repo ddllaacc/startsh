@@ -312,6 +312,14 @@ export const dailyChallenges: DailyChallenge[] = [
   { date: '10/02/2026', teams: { team1: 'Team Klopp', team2: 'Team Wirtz' }, hotTake: 'Athletes who switch teams should never be welcomed back as heroes', puzzle: { category: 'TV Show', answer: 'Person of Interest', puzzle: 'P-rs-- -f I-------st' } },
   { date: '10/03/2026', teams: { team1: 'Cats', team2: 'Dogs' }, hotTake: 'Working from home has made people worse at their jobs, not better', puzzle: { category: 'Book', answer: 'The Catcher in the Rye', puzzle: 'T-- C--ch-- i- t-- R--' } },
   { date: '10/04/2026', teams: { team1: 'Superheroes', team2: 'Supervillains' }, hotTake: 'Tattoos are just expensive regrets you have to live with forever', puzzle: { category: 'TV Show', answer: 'True Detective', puzzle: 'T--- D--e-t---' } }
+,
+  { date: '10/05/2026', teams: { team1: 'Morning Shower', team2: 'Night Shower' }, hotTake: 'Ted Lasso is overrated and Hannah Waddingham carried the entire show', puzzle: { category: 'TV Show', answer: 'Penny Dreadful', puzzle: 'P---y -r---f-l' } },
+  { date: '10/06/2026', teams: { team1: 'Team Sinner', team2: 'Team Zverev' }, hotTake: 'Avengers: Endgame beating Avatar at the box office was the most predictable thing in history', puzzle: { category: 'TV Show', answer: 'The Amazing Race', puzzle: '--- A--z--- R---' } },
+  { date: '10/07/2026', teams: { team1: 'Ketchup', team2: 'Mustard' }, hotTake: 'Formula 1 races should be cancelled if the conditions are dangerous, no exceptions', puzzle: { category: 'Book', answer: 'To Kill a Mockingbird', puzzle: '-- K--- - M--k-------' } },
+  { date: '10/08/2026', teams: { team1: 'Coffee', team2: 'Tea' }, hotTake: 'Person of Interest predicted mass surveillance better than any government report ever could', puzzle: { category: 'TV Show', answer: 'Person of Interest', puzzle: 'P----n -- I------st' } },
+  { date: '10/09/2026', teams: { team1: 'Mountains', team2: 'Beach' }, hotTake: 'Lewis Hamilton avoiding the media is the most powerful move in motorsport right now', puzzle: { category: 'Book', answer: 'The Catcher in the Rye', puzzle: '--- C--c--- -- --- R--' } },
+  { date: '10/10/2026', teams: { team1: 'Cats', team2: 'Dogs' }, hotTake: 'True Detective Season 1 ruined every other crime show forever', puzzle: { category: 'TV Show', answer: 'True Detective', puzzle: 'T--- D------i--' } },
+  { date: '10/11/2026', teams: { team1: 'Pizza', team2: 'Tacos' }, hotTake: 'Oppenheimer should have won every Oscar it was nominated for, no debate', puzzle: { category: 'TV Show', answer: 'Under the Dome', puzzle: 'U---- --- D---' } }
 ];
 
 /**
