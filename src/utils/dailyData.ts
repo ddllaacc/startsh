@@ -320,6 +320,14 @@ export const dailyChallenges: DailyChallenge[] = [
   { date: '10/09/2026', teams: { team1: 'Mountains', team2: 'Beach' }, hotTake: 'Lewis Hamilton avoiding the media is the most powerful move in motorsport right now', puzzle: { category: 'Book', answer: 'The Catcher in the Rye', puzzle: '--- C--c--- -- --- R--' } },
   { date: '10/10/2026', teams: { team1: 'Cats', team2: 'Dogs' }, hotTake: 'True Detective Season 1 ruined every other crime show forever', puzzle: { category: 'TV Show', answer: 'True Detective', puzzle: 'T--- D------i--' } },
   { date: '10/11/2026', teams: { team1: 'Pizza', team2: 'Tacos' }, hotTake: 'Oppenheimer should have won every Oscar it was nominated for, no debate', puzzle: { category: 'TV Show', answer: 'Under the Dome', puzzle: 'U---- --- D---' } }
+,
+  { date: '10/12/2026', teams: { team1: 'Morning Shower', team2: 'Night Shower' }, hotTake: 'Liverpool vs Man City is the only football match that actually matters all season', puzzle: { category: 'TV Show', answer: 'Penny Dreadful', puzzle: '---n- -r---f--' } },
+  { date: '10/13/2026', teams: { team1: 'Pizza for Breakfast', team2: 'Cereal for Dinner' }, hotTake: 'Justin Jefferson should be playing no matter what — real athletes play through doubt', puzzle: { category: 'Book', answer: 'To Kill a Mockingbird', puzzle: '-- ---- - ---k---b-r-' } },
+  { date: '10/14/2026', teams: { team1: 'Texting', team2: 'Calling' }, hotTake: 'Kelly Clarkson is more entertaining when things go wrong than when they go right', puzzle: { category: 'TV Show', answer: 'The Amazing Race', puzzle: '--- --a---g R---' } },
+  { date: '10/15/2026', teams: { team1: 'Team Odell', team2: 'Team Rookie' }, hotTake: 'Signing a veteran over a young player is always the safe but boring choice', puzzle: { category: 'Book', answer: 'The Catcher in the Rye', puzzle: '--- -a---e- -- --- R--' } },
+  { date: '10/16/2026', teams: { team1: 'Cats', team2: 'Dogs' }, hotTake: 'Cricket run-outs caused by brain fades should result in an automatic ban from the next match', puzzle: { category: 'Movie', answer: 'Oppenheimer', puzzle: '-pp--h---e-' } },
+  { date: '10/17/2026', teams: { team1: 'Staying In', team2: 'Going Out' }, hotTake: 'True crime TV shows are just glorified gossip and we should all feel a little guilty', puzzle: { category: 'TV Show', answer: 'Person of Interest', puzzle: '--r--- -- -n--r---' } },
+  { date: '10/18/2026', teams: { team1: 'Ketchup', team2: 'Mustard' }, hotTake: 'Uncapped players always outperform legends in their debut — pressure reveals character', puzzle: { category: 'TV Show', answer: 'True Detective', puzzle: 'Tr-- --t--t-v-' } }
 ];
 
 /**
