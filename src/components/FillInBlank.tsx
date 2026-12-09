@@ -158,7 +158,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, difficult
   ];
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-screen flex flex-col puzzle-stage">
       <Header 
         onNavigateHome={onNavigateHome}
         isDebugMode={isDebugMode}
@@ -169,7 +169,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, difficult
       <div className="flex-1 overflow-y-auto px-3" style={{ paddingTop: '4rem', paddingBottom: '6rem' }}>
         <div className="flex flex-col">
           {/* Interactive riddle */}
-          <div className="border-2 border-dotted border-[#ff0000] text-center p-[24px]">
+          <div className="border-2 border-dotted border-[#ff0000] text-center p-[24px] puzzle-panel">
             {/* Category and Timer on one line */}
             <div className="flex justify-between items-center mb-4">
               <p className="text-[#ff0000] tracking-wider text-[13px]">
@@ -179,7 +179,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, difficult
                 {formatTime(timer)}
               </p>
             </div>
-            <div className="text-white tracking-wider text-2xl flex flex-wrap justify-center gap-x-6 gap-y-1 text-[18px]">
+            <div className="text-white tracking-wider text-2xl flex flex-wrap justify-center gap-x-6 gap-y-1 text-[18px] puzzle-letters">
               {(() => {
                 // Group letters into words
                 const words: number[][] = [];
@@ -285,28 +285,12 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, difficult
             </AnimatePresence>
           </div>
 
-          {/* QWERTY Keyboard */}
-          <div className="space-y-2 mt-8 max-w-[min(100%,380px)] mx-auto w-full mb-16">
-            {keyboardRows.map((row, rowIndex) => (
-              <div key={rowIndex} className="flex justify-center gap-1">
-                {row.map((letter) => (
-                  <button
-                    key={letter}
-                    onPointerDown={(e) => {
-                      e.preventDefault();
-                      handleLetterClick(letter);
-                    }}
-                    className="bg-gray-400 text-black tracking-wider origin-bottom active:scale-[1.4] active:bg-[#ff0000] flex items-center justify-center flex-1 max-w-[36px] min-h-[75px] pb-6"
-                    style={{ 
-                      touchAction: 'manipulation',
-                      WebkitTapHighlightColor: 'transparent'
-                    }}
-                  >
-                    {letter}
-                  </button>
-                ))}
-              </div>
-            ))}
+          <div className="keypad" aria-label="Puzzle keyboard">
+              {keyboardRows.map((row, rowIndex) => (
+                <div key={rowIndex} className="key-row">
+                  {row.map(letter => <button type="button" key={letter} onClick={() => handleLetterClick(letter)}>{letter}</button>)}
+                </div>
+              ))}
           </div>
         </div>
       </div>

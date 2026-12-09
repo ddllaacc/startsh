@@ -2,7 +2,7 @@ import { dateFromKey, dateKey } from '../utils/dailyData';
 import { useState } from 'react';
 import { TerminalPrompt } from './TerminalPrompt';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 import poopEmoji from 'figma:asset/7114f84555e2e50e87b69cc8f921755e7a5edab9.png';
 
 interface WelcomeProps {
@@ -66,11 +66,11 @@ export function Welcome({
   const getColorFilter = () => {
     switch (colors[colorIndex]) {
       case 'green':
-        return 'hue-rotate(120deg)';
+        return 'hue-rotate(120deg) brightness(1.4)';
       case 'blue':
-        return 'hue-rotate(240deg)';
+        return 'hue-rotate(240deg) brightness(1.25)';
       default:
-        return 'none';
+        return 'sepia(1) saturate(2.6) hue-rotate(324deg) brightness(1.4)';
     }
   };
 
@@ -103,71 +103,28 @@ export function Welcome({
 
   return (
     <div className="h-screen flex flex-col bg-black">
-      <div className="flex-1 overflow-y-auto px-3" style={{ paddingBottom: '6rem' }}>
-        <div className="flex flex-col items-center justify-start min-h-full">
-          {/* Pixel Poop Emoji */}
-          <div className="mb-8 mt-12">
-            <img 
-              src={poopEmoji} 
-              alt="Pixel poop emoji" 
-              className="w-64 h-auto cursor-pointer active:scale-95 transition-all"
-              style={{ 
-                imageRendering: 'pixelated',
-                filter: getColorFilter()
-              }}
-              onClick={handleImageClick}
-            />
+      <div className="boot-screen">
+        <button className="boot-mascot" type="button" onClick={handleImageClick} aria-label="Change mascot tint">
+          <img src={poopEmoji} alt="" style={{ filter: getColorFilter() }} />
+        </button>
+        <h1 className="boot-wordmark">STARTSH<span aria-hidden="true">▮</span></h1>
+        <p className="boot-date">{formatDate(selectedDate)}</p>
+        {editionNote && <p className="boot-note">{editionNote}</p>}
+        {isDebugMode && reviewEditions && (
+          <div className="boot-picker">
+            <label htmlFor="edition-picker">Edition</label>
+            <select id="edition-picker" value={dateKey(selectedDate)} onChange={e => onSelectEdition?.(e.target.value)}>
+              {!reviewEditions.includes(dateKey(selectedDate)) && <option value={dateKey(selectedDate)}>{formatDate(selectedDate)}</option>}
+              {reviewEditions.map(date => <option key={date} value={date}>
+                {dateFromKey(date).toLocaleDateString('en-US', { weekday:'short', month:'short',day:'numeric' })}
+              </option>)}
+            </select>
           </div>
-
-          {/* Date - with navigation arrows in debug mode */}
-          <div className="mb-16 text-center">
-            {isDebugMode ? (
-              <div className="flex items-center gap-4 justify-center">
-                <button
-                  onClick={onDatePrevious}
-                  className="text-[#ff0000] hover:opacity-70 active:scale-95 transition-all"
-                >
-                  <ChevronLeft size={24} />
-                </button>
-                <p 
-                  className="text-[#ff0000] tracking-wider cursor-pointer hover:opacity-70 active:scale-95 transition-all"
-                  onClick={onDateClick}
-                >
-                  {formatDate(selectedDate)}
-                </p>
-                <button
-                  onClick={onDateNext}
-                  className="text-[#ff0000] hover:opacity-70 active:scale-95 transition-all"
-                >
-                  <ChevronRight size={24} />
-                </button>
-              </div>
-            ) : (
-              <p className="text-[#ff0000] tracking-wider">{formatDate(selectedDate)}</p>
-            )}
-          </div>
-
-          {editionNote && <p className="text-white text-[11px] leading-relaxed text-center mb-5">{editionNote}</p>}
-          {reviewEditions && (
-            <div className="w-full mb-5">
-              <label htmlFor="edition-picker" className="block text-white text-[11px] mb-2">Choose an edition</label>
-              <select id="edition-picker" className="block bg-black text-white border-2 border-white p-3 w-full text-[11px]"
-                value={dateKey(selectedDate)} onChange={e => onSelectEdition?.(e.target.value)}>
-                {reviewEditions.map((date, index) => <option key={date} value={date}>
-                  {index + 1}. {dateFromKey(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                </option>)}
-              </select>
-            </div>
-          )}
-          {/* CTA Button */}
-          <button
-            onClick={onStart}
-            disabled={startDisabled}
-            className="w-full border-4 border-[#ff0000] bg-black p-6 text-[#ff0000] tracking-wider transition-all hover:bg-[#ff0000] hover:text-black active:scale-95 text-center text-[24px]"
-          >
-            startsh
-          </button>
-        </div>
+        )}
+        <button className="boot-start" type="button" disabled={startDisabled} onClick={onStart}>
+          <span aria-hidden="true">▶</span> START
+        </button>
+        {isDebugMode && <button className="qa-lock" type="button" onClick={onDisableDebugMode}>Exit QA mode</button>}
       </div>
       
       <TerminalPrompt 

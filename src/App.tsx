@@ -20,15 +20,37 @@ export default function App() {
   const [isDebugMode, setIsDebugMode] = useState(() => {
     return localStorage.getItem('startsh_debug_mode') === 'true';
   });
-  const [today] = useState(() => new Date());
-  const [review] = useState(() => new URLSearchParams(window.location.search).get('review') === '1');
-  const [selectedDate, setSelectedDate] = useState<Date>(() =>
-    dateFromKey(initialEdition(today, new URLSearchParams(window.location.search).get('edition'))));
+  const [today, setToday] = useState(() => new Date());
+  const [qaDate, setQaDate] = useState<Date>(() =>
+    isDebugMode ? dateFromKey(initialEdition(today, new URLSearchParams(window.location.search).get('edition'))) : today);
+  const selectedDate = isDebugMode ? qaDate : today;
+  useEffect(() => {
+    const syncToday = () => {
+      const now = new Date();
+      if (dateKey(now) !== dateKey(today)) {
+        setToday(now);
+        if (!isDebugMode) {
+          setCurrentScreen(0);
+          setTeam(null);
+          setHotTake(null);
+          setCompletionTime(0);
+        }
+      }
+    };
+    syncToday();
+    const id = window.setInterval(syncToday, 15_000);
+    document.addEventListener('visibilitychange', syncToday);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', syncToday);
+    };
+  }, [today, isDebugMode]);
   const selectEdition = (edition: string) => {
+    if (!isDebugMode) return;
     const next = new URL(window.location.href);
     next.searchParams.set('edition', edition);
     window.history.replaceState(null, '', next);
-    setSelectedDate(dateFromKey(edition));
+    setQaDate(dateFromKey(edition));
     setTeam(null);
     setHotTake(null);
     setCompletionTime(0);
@@ -41,7 +63,7 @@ export default function App() {
     return getDailyChallengeForDate(selectedDate);
   }, [selectedDate]);
 
-  // Configure PWA meta tags and icons
+  // Match the preview shell on mobile browser chrome.
   useEffect(() => {
     // Set theme color to black
     let themeColor = document.querySelector('meta[name="theme-color"]');
@@ -98,13 +120,13 @@ export default function App() {
     favicon.setAttribute('href', poopEmoji);
 
     // Set app title
-    document.title = 'startsh daily';
+    document.title = 'Startsh / Phosphor';
 
-    // Force status bar color by setting body background immediately
-    document.body.style.backgroundColor = '#000000';
+
   }, []);
 
   const enableDebugMode = () => {
+    if (!isDebugMode) setQaDate(today);
     setIsDebugMode(true);
     localStorage.setItem('startsh_debug_mode', 'true');
   };
@@ -112,18 +134,27 @@ export default function App() {
   const disableDebugMode = () => {
     setIsDebugMode(false);
     localStorage.removeItem('startsh_debug_mode');
+    const next = new URL(window.location.href);
+    next.searchParams.delete('edition');
+    next.searchParams.delete('review');
+    window.history.replaceState(null, '', next);
+    setShowCalendar(false);
+    setCurrentScreen(0);
+    setTeam(null);
+    setHotTake(null);
+    setCompletionTime(0);
   };
 
   const handleDatePrevious = () => {
     const newDate = new Date(selectedDate);
     newDate.setDate(newDate.getDate() - 1);
-    setSelectedDate(newDate);
+    setQaDate(newDate);
   };
 
   const handleDateNext = () => {
     const newDate = new Date(selectedDate);
     newDate.setDate(newDate.getDate() + 1);
-    setSelectedDate(newDate);
+    setQaDate(newDate);
   };
 
   const handleDateClick = () => {
@@ -147,7 +178,13 @@ export default function App() {
   };
 
   const handleNavigateHome = () => {
+    setTeam(null);
+    setHotTake(null);
+    setCompletionTime(0);
     setCurrentScreen(0);
+  };
+  const advanceFrom = (from: number, to: number) => {
+    setCurrentScreen(current => current === from ? to : current);
   };
 
   const handleWelcomeStart = () => {
@@ -155,7 +192,7 @@ export default function App() {
     if (isDebugMode) {
       setCurrentScreen(1);
     } else {
-      setTimeout(() => setCurrentScreen(1), 300);
+      setTimeout(() => advanceFrom(0, 1), 300);
     }
   };
 
@@ -164,7 +201,7 @@ export default function App() {
     if (isDebugMode) {
       setCurrentScreen(2);
     } else {
-      setTimeout(() => setCurrentScreen(2), 300);
+      setTimeout(() => advanceFrom(1, 2), 300);
     }
   };
 
@@ -173,7 +210,7 @@ export default function App() {
     if (isDebugMode) {
       setCurrentScreen(3);
     } else {
-      setTimeout(() => setCurrentScreen(3), 300);
+      setTimeout(() => advanceFrom(2, 3), 300);
     }
   };
 
@@ -182,19 +219,19 @@ export default function App() {
     if (isDebugMode) {
       setCurrentScreen(4);
     } else {
-      setTimeout(() => setCurrentScreen(4), 300);
+      setTimeout(() => advanceFrom(3, 4), 300);
     }
   };
 
   const handleShareComplete = () => {
     if (!isDebugMode) {
-      setTimeout(() => setCurrentScreen(5), 300);
+      setTimeout(() => advanceFrom(4, 5), 300);
     }
   };
 
   const handleThanksComplete = () => {
     if (!isDebugMode) {
-      setTimeout(() => setCurrentScreen(6), 300);
+      setTimeout(() => advanceFrom(5, 6), 300);
     }
   };
 
@@ -206,15 +243,15 @@ export default function App() {
     <Welcome 
       onStart={handleWelcomeStart}
       startDisabled={!dailyChallenge}
-      editionNote={!dailyChallenge ? 'No edition for this date.' : dateKey(selectedDate) !== dateKey(today) && !review ? 'Playing the available edition shown above.' : undefined}
-      reviewEditions={review ? reviewWeek.map(item => item.date) : undefined}
+      editionNote={!dailyChallenge ? (isDebugMode ? 'No edition for this date.' : 'Today’s edition isn’t available yet.') : undefined}
+      reviewEditions={isDebugMode ? reviewWeek.map(item => item.date) : undefined}
       onSelectEdition={selectEdition}
       onTerminalClick={goToBoxBreathing}
       isDebugMode={isDebugMode}
       onEnableDebugMode={enableDebugMode}
       onDisableDebugMode={disableDebugMode}
       selectedDate={selectedDate}
-      onDateChange={setSelectedDate}
+      onDateChange={setQaDate}
       onDatePrevious={handleDatePrevious}
       onDateNext={handleDateNext}
       onDateClick={handleDateClick}
@@ -308,22 +345,24 @@ export default function App() {
 
   return (
     <>
-      <div className="h-screen bg-black overflow-hidden">
-        <div className="w-full max-w-sm mx-auto h-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentScreen + ':' + dateKey(selectedDate)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="h-full"
-            >
-              {screens[currentScreen]}
-            </motion.div>
-          </AnimatePresence>
+      <main className="device-screen" data-mode={currentScreen} aria-label="Startsh">
+        <div className="display-status">
+          <button type="button" className="status-home" aria-label="Startsh home" onClick={handleNavigateHome}><i aria-hidden="true"/> STARTSH / DAILY</button>
+          <span>{['READY','TEAM SELECT','HOT TAKE','TITLE PUZZLE','RECEIPT','END OF PROGRAM','BREATHING MODE'][currentScreen]}</span>
         </div>
-      </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentScreen === 0 ? (isDebugMode ? 'qa-home' : 'daily-home') : currentScreen + ':' + dateKey(selectedDate)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="game-stage"
+          >
+            {screens[currentScreen]}
+          </motion.div>
+        </AnimatePresence>
+      </main>
       <Toaster />
       
       {/* Global Calendar Picker Modal */}
@@ -352,7 +391,7 @@ export default function App() {
                   selected={selectedDate}
                   onSelect={(date) => {
                     if (date) {
-                      setSelectedDate(date);
+                      setQaDate(date);
                       setShowCalendar(false);
                     }
                   }}

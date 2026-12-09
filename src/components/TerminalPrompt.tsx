@@ -31,7 +31,7 @@ export function TerminalPrompt({
   
   return (
     <div 
-      className="fixed bottom-0 left-0 right-0 bg-black z-50 px-6 pb-8 pt-4 cursor-pointer" 
+      className="fixed bottom-0 left-0 right-0 bg-black z-50 px-6 pb-8 pt-4 phosphor-prompt"
       style={{ color }}
     >
       <div className="w-full max-w-sm mx-auto">
@@ -80,15 +80,9 @@ export function TerminalPrompt({
             </div>
           </div>
         ) : (
-          <div className="flex items-center gap-2" onClick={onClick}>
-            <span>&gt;</span>
-            <motion.span
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 1, repeat: Infinity }}
-            >
-              _
-            </motion.span>
-          </div>
+          <button type="button" className="prompt-breathe" onClick={onClick}>
+            <span aria-hidden="true">&gt;</span> BREATHE <span className="terminal-caret" aria-hidden="true">▮</span>
+          </button>
         )}
       </div>
     </div>
