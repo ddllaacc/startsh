@@ -1,3 +1,4 @@
+import { dateFromKey, dateKey } from '../utils/dailyData';
 import { useState } from 'react';
 import { TerminalPrompt } from './TerminalPrompt';
 import { motion, AnimatePresence } from 'motion/react';
@@ -5,6 +6,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import poopEmoji from 'figma:asset/7114f84555e2e50e87b69cc8f921755e7a5edab9.png';
 
 interface WelcomeProps {
+  startDisabled?: boolean;
+  editionNote?: string;
+  reviewEditions?: string[];
+  onSelectEdition?: (edition: string) => void;
   onStart: () => void;
   onTerminalClick?: () => void;
   isDebugMode?: boolean;
@@ -20,7 +25,8 @@ interface WelcomeProps {
 }
 
 export function Welcome({ 
-  onStart, 
+  onStart,
+  startDisabled, editionNote, reviewEditions, onSelectEdition,
   onTerminalClick, 
   isDebugMode, 
   onEnableDebugMode, 
@@ -141,9 +147,22 @@ export function Welcome({
             )}
           </div>
 
+          {editionNote && <p className="text-white text-[11px] leading-relaxed text-center mb-5">{editionNote}</p>}
+          {reviewEditions && (
+            <div className="w-full mb-5">
+              <label htmlFor="edition-picker" className="block text-white text-[11px] mb-2">Choose an edition</label>
+              <select id="edition-picker" className="block bg-black text-white border-2 border-white p-3 w-full text-[11px]"
+                value={dateKey(selectedDate)} onChange={e => onSelectEdition?.(e.target.value)}>
+                {reviewEditions.map((date, index) => <option key={date} value={date}>
+                  {index + 1}. {dateFromKey(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                </option>)}
+              </select>
+            </div>
+          )}
           {/* CTA Button */}
           <button
             onClick={onStart}
+            disabled={startDisabled}
             className="w-full border-4 border-[#ff0000] bg-black p-6 text-[#ff0000] tracking-wider transition-all hover:bg-[#ff0000] hover:text-black active:scale-95 text-center text-[24px]"
           >
             startsh

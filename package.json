@@ -63,6 +63,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "generate": "node scripts/generate-challenges.js"
+    "generate": "node scripts/generate-challenges.js",
+    "validate": "node scripts/validate-editions.mjs",
+    "test": "node --test scripts/edition.test.mjs"
   }
 }

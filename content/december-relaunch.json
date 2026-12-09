@@ -1,0 +1,86 @@
+[
+  {
+    "teams": {
+      "team1": "Window seat",
+      "team2": "Aisle seat"
+    },
+    "hotTake": "The person in the window seat gets final say on whether the shade is open.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "The Darjeeling Limited",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Watch the trailer",
+      "team2": "Go in blind"
+    },
+    "hotTake": "Telling me there’s a twist is itself a spoiler.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "Who Framed Roger Rabbit?",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Cook once, eat twice",
+      "team2": "Make something new"
+    },
+    "hotTake": "Cold pizza is better than reheated pizza.",
+    "puzzle": {
+      "category": "TV Show",
+      "answer": "The Bear",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Set an alarm",
+      "team2": "Wake up whenever"
+    },
+    "hotTake": "Staying home is a better use of PTO than taking a trip.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "Ferris Bueller’s Day Off",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Front row",
+      "team2": "By the sound booth"
+    },
+    "hotTake": "The opener should get the same sound check as the headliner.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "School of Rock",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Play the story",
+      "team2": "Do every side quest"
+    },
+    "hotTake": "Fast travel makes open-world games worse.",
+    "puzzle": {
+      "category": "Video Game",
+      "answer": "The Legend of Zelda: Tears of the Kingdom",
+      "difficulty": "hard"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Read the book",
+      "team2": "Watch the adaptation"
+    },
+    "hotTake": "A good movie adaptation should change the ending.",
+    "puzzle": {
+      "category": "Book",
+      "answer": "The Remains of the Day",
+      "difficulty": "medium"
+    }
+  }
+]

@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import { createPuzzle } from '../utils/puzzle.mjs';
 import { motion, AnimatePresence } from 'motion/react';
 import { Header } from './Header';
 import { TerminalPrompt } from './TerminalPrompt';
@@ -7,7 +8,8 @@ interface FillInBlankProps {
   onComplete: (time: number | 'fail') => void;
   category: string;
   answer: string;
-  puzzle: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  editionKey: string;
   onNavigateHome?: () => void;
   onTerminalClick?: () => void;
   isDebugMode?: boolean;
@@ -19,18 +21,12 @@ interface FillInBlankProps {
   onDateClick?: () => void;
 }
 
-export function FillInBlank({ onComplete, category, answer: rawAnswer, puzzle, onNavigateHome, onTerminalClick, isDebugMode, onNavigateBack, onNavigateForward, selectedDate, onDatePrevious, onDateNext, onDateClick }: FillInBlankProps) {
-  // Parse the puzzle string to create display pattern and map to answer
-  const displayPattern = puzzle.split('').map((char, index) => {
-    if (char === ' ') {
-      return { char: ' ', isDash: false };
-    } else if (char === '-') {
-      // Find the correct letter from the answer at this position (preserve original case)
-      return { char: rawAnswer[index] || '', isDash: true };
-    } else {
-      return { char, isDash: false };
-    }
-  });
+export function FillInBlank({ onComplete, category, answer: rawAnswer, difficulty, editionKey, onNavigateHome, onTerminalClick, isDebugMode, onNavigateBack, onNavigateForward, selectedDate, onDatePrevious, onDateNext, onDateClick }: FillInBlankProps) {
+  const displayPattern = useMemo(
+    () => rawAnswer ? createPuzzle(rawAnswer, difficulty, editionKey).map(cell => ({ char: cell.char, isDash: cell.hidden })) : [],
+    [rawAnswer, difficulty, editionKey],
+  );
+  const digitsOnly = displayPattern.some(cell => cell.isDash && /^[0-9]$/.test(cell.char));
 
   const [filledLetters, setFilledLetters] = useState<{ [key: number]: string }>({});
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -71,7 +67,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, puzzle, o
       .map((item, idx) => (item.isDash ? idx : -1))
       .filter(idx => idx !== -1);
 
-    const allFilled = dashIndices.every(idx => filledLetters[idx]);
+    const allFilled = dashIndices.length > 0 && dashIndices.every(idx => filledLetters[idx]);
     
     if (allFilled && !isComplete) {
       setIsComplete(true);
@@ -87,7 +83,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, puzzle, o
       const key = event.key.toUpperCase();
       
       // Only handle A-Z keys
-      if (key.length === 1 && key >= 'A' && key <= 'Z') {
+      if ((digitsOnly ? /^[0-9]$/ : /^[A-Z]$/).test(key) && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
         handleLetterClick(key);
       }
@@ -95,7 +91,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, puzzle, o
 
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [isComplete, selectedIndex, filledLetters]);
+  }, [isComplete, selectedIndex, filledLetters, digitsOnly]);
 
   const handleDashClick = (index: number) => {
     if (displayPattern[index].isDash) {
@@ -155,7 +151,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, puzzle, o
     }
   };
 
-  const keyboardRows = [
+  const keyboardRows = digitsOnly ? [['1', '2', '3', '4', '5'], ['6', '7', '8', '9', '0']] : [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
     ['Z', 'X', 'C', 'V', 'B', 'N', 'M'],
@@ -226,6 +222,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, puzzle, o
                         <span
                           key={index}
                           onClick={() => handleDashClick(index)}
+                          data-puzzle-position={index}
                           className={`inline-block cursor-pointer min-w-[16px] relative ${
                             isSelected && !isFilled ? '' : (isSelected ? 'text-[#ff0000]' : 'text-white')
                           }`}

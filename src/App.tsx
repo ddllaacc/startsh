@@ -9,7 +9,7 @@ import { Thanks } from './components/Thanks';
 import { BoxBreathing } from './components/BoxBreathing';
 import { Toaster } from './components/ui/toaster';
 import { Calendar } from './components/ui/calendar';
-import { getDailyChallengeForDate } from './utils/dailyData';
+import { dateFromKey, dateKey, getDailyChallengeForDate, initialEdition, reviewWeek } from './utils/dailyData';
 import poopEmoji from 'figma:asset/7114f84555e2e50e87b69cc8f921755e7a5edab9.png';
 
 export default function App() {
@@ -20,7 +20,20 @@ export default function App() {
   const [isDebugMode, setIsDebugMode] = useState(() => {
     return localStorage.getItem('startsh_debug_mode') === 'true';
   });
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [today] = useState(() => new Date());
+  const [review] = useState(() => new URLSearchParams(window.location.search).get('review') === '1');
+  const [selectedDate, setSelectedDate] = useState<Date>(() =>
+    dateFromKey(initialEdition(today, new URLSearchParams(window.location.search).get('edition'))));
+  const selectEdition = (edition: string) => {
+    const next = new URL(window.location.href);
+    next.searchParams.set('edition', edition);
+    window.history.replaceState(null, '', next);
+    setSelectedDate(dateFromKey(edition));
+    setTeam(null);
+    setHotTake(null);
+    setCompletionTime(0);
+    setCurrentScreen(0);
+  };
   const [showCalendar, setShowCalendar] = useState(false);
 
   // Get daily challenge data for selected date
@@ -138,6 +151,7 @@ export default function App() {
   };
 
   const handleWelcomeStart = () => {
+    if (!dailyChallenge) return;
     if (isDebugMode) {
       setCurrentScreen(1);
     } else {
@@ -163,7 +177,7 @@ export default function App() {
     }
   };
 
-  const handleFillInBlankComplete = (time: number) => {
+  const handleFillInBlankComplete = (time: number | 'fail') => {
     setCompletionTime(time);
     if (isDebugMode) {
       setCurrentScreen(4);
@@ -190,7 +204,11 @@ export default function App() {
 
   const screens = [
     <Welcome 
-      onStart={handleWelcomeStart} 
+      onStart={handleWelcomeStart}
+      startDisabled={!dailyChallenge}
+      editionNote={!dailyChallenge ? 'No edition for this date.' : dateKey(selectedDate) !== dateKey(today) && !review ? 'Playing the available edition shown above.' : undefined}
+      reviewEditions={review ? reviewWeek.map(item => item.date) : undefined}
+      onSelectEdition={selectEdition}
       onTerminalClick={goToBoxBreathing}
       isDebugMode={isDebugMode}
       onEnableDebugMode={enableDebugMode}
@@ -236,7 +254,8 @@ export default function App() {
       onComplete={handleFillInBlankComplete}
       category={dailyChallenge?.puzzle.category || 'Puzzle'}
       answer={dailyChallenge?.puzzle.answer || ''}
-      puzzle={dailyChallenge?.puzzle.puzzle || ''}
+      difficulty={dailyChallenge?.puzzle.difficulty || 'medium'}
+      editionKey={dateKey(selectedDate)}
       onNavigateHome={handleNavigateHome} 
       onTerminalClick={goToBoxBreathing}
       isDebugMode={isDebugMode}
@@ -293,7 +312,7 @@ export default function App() {
         <div className="w-full max-w-sm mx-auto h-full">
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentScreen}
+              key={currentScreen + ':' + dateKey(selectedDate)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
