@@ -1,4 +1,3 @@
-import { dateKey } from '../utils/dailyData';
 import { useState } from 'react';
 import { Header } from './Header';
 import { TerminalPrompt } from './TerminalPrompt';
@@ -33,14 +32,11 @@ export function ShareSummary({ team, hotTake, completionTime, onComplete, onNavi
 
   const handleCopy = async () => {
     const timeDisplay = completionTime === 'fail' ? 'FAIL' : formatTime(completionTime);
-    const edition = selectedDate ? dateKey(selectedDate) : '';
-    const link = "https://startsh.app/";
-    const summaryText = `startsh💩 ${edition}
+    const summaryText = `startsh💩
 
 🥇 ${team?.toUpperCase() || 'NO TEAM'}
 🔥 ${hotTake || 'NO RESPONSE'}
-⏱️ ${timeDisplay}
-${link}`;
+⏱️ ${timeDisplay}`;
     
     let copySuccessful = false;
     

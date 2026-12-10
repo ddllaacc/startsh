@@ -35,14 +35,6 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, difficult
   const [isComplete, setIsComplete] = useState(false);
   const [showResetMessage, setShowResetMessage] = useState(false);
 
-  // Select first empty dash on mount
-  useEffect(() => {
-    const firstDash = displayPattern.findIndex(item => item.isDash);
-    if (firstDash !== -1) {
-      setSelectedIndex(firstDash);
-    }
-  }, []);
-
   // Timer
   useEffect(() => {
     if (isComplete) return;
@@ -276,7 +268,7 @@ export function FillInBlank({ onComplete, category, answer: rawAnswer, difficult
                   </div>
                   <button
                     onClick={() => onComplete('fail')}
-                    className="border-2 border-[#ff0000] bg-black px-3 py-1 text-[#ff0000] tracking-wider transition-all hover:bg-[#ff0000] hover:text-black active:scale-95 text-[14px]"
+                    className="border-2 border-[#ff0000] bg-black px-3 py-1 text-[#ff0000] tracking-wider transition-all active:scale-95 text-[14px]"
                   >
                     give up
                   </button>

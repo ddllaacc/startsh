@@ -37,14 +37,14 @@ export function HotTake({ onSelect, selectedTake, hotTakeText, onNavigateHome, o
           <div className="space-y-6 w-full">
             <button
               onClick={() => onSelect('AGREE')}
-              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all hover:bg-white hover:text-black active:scale-95"
+              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all active:scale-95"
             >
               AGREE
             </button>
 
             <button
               onClick={() => onSelect('DISAGREE')}
-              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all hover:bg-white hover:text-black active:scale-95"
+              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all active:scale-95"
             >
               DISAGREE
             </button>

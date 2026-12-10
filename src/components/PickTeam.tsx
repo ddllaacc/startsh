@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Header } from './Header';
 import { TerminalPrompt } from './TerminalPrompt';
 
@@ -19,7 +18,6 @@ interface PickTeamProps {
 }
 
 export function PickTeam({ onSelect, selectedTeam, team1, team2, onNavigateHome, onTerminalClick, isDebugMode, onNavigateBack, onNavigateForward, selectedDate, onDatePrevious, onDateNext, onDateClick }: PickTeamProps) {
-  const [pointerMoved, setPointerMoved] = useState(false);
   return (
     <div className="h-screen flex flex-col">
       <Header 
@@ -35,18 +33,17 @@ export function PickTeam({ onSelect, selectedTeam, team1, team2, onNavigateHome,
         </div>
 
         <div className="flex-1 flex items-center">
-          <div className="space-y-6 w-full team-choices" data-hover={pointerMoved ? 'ready' : 'idle'}
-            onPointerMove={event => { if (event.pointerType === 'mouse') setPointerMoved(true); }}>
+          <div className="space-y-6 w-full team-choices">
             <button
               onClick={() => onSelect(team1)}
-              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all hover:bg-white hover:text-black active:scale-95"
+              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all active:scale-95"
             >
               {team1.toUpperCase()}
             </button>
 
             <button
               onClick={() => onSelect(team2)}
-              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all hover:bg-white hover:text-black active:scale-95"
+              className="w-full border-4 border-white bg-black p-6 text-white tracking-wider transition-all active:scale-95"
             >
               {team2.toUpperCase()}
             </button>

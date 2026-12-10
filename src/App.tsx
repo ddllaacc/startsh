@@ -358,6 +358,18 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="game-stage"
+            data-hover={currentScreen >= 1 && currentScreen <= 3 ? 'idle' : undefined}
+            onPointerMove={event => {
+              const stage = event.currentTarget;
+              if (event.pointerType === 'mouse' && stage.dataset.hover === 'idle') {
+                stage.dataset.hover = 'ready';
+              }
+            }}
+            onPointerDown={event => {
+              if (event.pointerType !== 'mouse' && event.currentTarget.dataset.hover) {
+                event.currentTarget.dataset.hover = 'idle';
+              }
+            }}
           >
             {screens[currentScreen]}
           </motion.div>
