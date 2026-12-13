@@ -1,0 +1,86 @@
+[
+  {
+    "teams": {
+      "team1": "Make a list",
+      "team2": "Shop by feel"
+    },
+    "hotTake": "A wish list makes gift-giving better, not less thoughtful.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "Klaus",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Set one timer",
+      "team2": "Set a timer for everything"
+    },
+    "hotTake": "Kitchen gadgets are worth it if they do one thing really well.",
+    "puzzle": {
+      "category": "Video Game",
+      "answer": "Overcooked! 2",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Use the good mug",
+      "team2": "Save it for later"
+    },
+    "hotTake": "Use the good dishes on a Tuesday. That’s what they’re for.",
+    "puzzle": {
+      "category": "TV Show",
+      "answer": "Parks and Recreation",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Shovel early",
+      "team2": "Wait till it stops"
+    },
+    "hotTake": "Snow is more fun when you don’t own a car.",
+    "puzzle": {
+      "category": "Book",
+      "answer": "The Snowy Day",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Sing along",
+      "team2": "Let the cast sing"
+    },
+    "hotTake": "Subtitles make movie musicals better.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "The Muppet Christmas Carol",
+      "difficulty": "hard"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Sit by the fire",
+      "team2": "Take a walk"
+    },
+    "hotTake": "A walk is better without headphones.",
+    "puzzle": {
+      "category": "Book",
+      "answer": "A Walk in the Woods",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "teams": {
+      "team1": "Send a card",
+      "team2": "Send a voice note"
+    },
+    "hotTake": "A handwritten note is worth keeping, even if it says almost nothing.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "You’ve Got Mail",
+      "difficulty": "medium"
+    }
+  }
+]
