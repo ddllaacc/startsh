@@ -120,7 +120,7 @@ export default function App() {
     favicon.setAttribute('href', poopEmoji);
 
     // Set app title
-    document.title = 'Startsh / Phosphor';
+    document.title = 'Startsh';
 
 
   }, []);
