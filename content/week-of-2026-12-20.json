@@ -1,0 +1,9 @@
+[
+  {"teams":{"team1":"One big grocery trip","team2":"Three little trips"},"hotTake":"The best time to go grocery shopping is right before closing.","puzzle":{"category":"Movie","answer":"The Princess Bride","difficulty":"medium"}},
+  {"teams":{"team1":"Shake the gift","team2":"Leave it alone"},"hotTake":"An obviously terrible wrap job is more charming than a gift bag.","puzzle":{"category":"TV Show","answer":"Abbott Elementary","difficulty":"medium"}},
+  {"teams":{"team1":"Open one at midnight","team2":"Wait till morning"},"hotTake":"The stocking is more fun than the big gift.","puzzle":{"category":"Movie","answer":"The Polar Express","difficulty":"easy"}},
+  {"teams":{"team1":"Eat leftovers cold","team2":"Make a sandwich"},"hotTake":"The best part of a holiday dinner is building tomorrow’s sandwich.","puzzle":{"category":"Video Game","answer":"Stardew Valley","difficulty":"easy"}},
+  {"teams":{"team1":"Control the playlist","team2":"Ride in silence"},"hotTake":"If a road trip is under two hours, it doesn’t need a playlist.","puzzle":{"category":"Book","answer":"The Westing Game","difficulty":"hard"}},
+  {"teams":{"team1":"Clear every notification","team2":"Let the badges pile up"},"hotTake":"Turning off read receipts is basic etiquette.","puzzle":{"category":"TV Show","answer":"The Good Place","difficulty":"medium"}},
+  {"teams":{"team1":"Order your usual","team2":"Try the weird thing"},"hotTake":"A restaurant menu should fit on one side of one sheet of paper.","puzzle":{"category":"Movie","answer":"Ratatouille","difficulty":"easy"}}
+]
