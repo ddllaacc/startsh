@@ -4331,5 +4331,96 @@
       "difficulty": "easy"
     },
     "date": "2026-12-29"
+  },
+  {
+    "teams": {
+      "team1": "Keep the box",
+      "team2": "Recycle it now"
+    },
+    "hotTake": "If a cable has been in a drawer for three years, it can go.",
+    "puzzle": {
+      "category": "Video Game",
+      "answer": "Unpacking",
+      "difficulty": "easy"
+    },
+    "date": "2026-12-30"
+  },
+  {
+    "teams": {
+      "team1": "Toast at midnight",
+      "team2": "Count down at ten"
+    },
+    "hotTake": "A New Year’s Eve party should end at 12:15.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "The Apartment",
+      "difficulty": "medium"
+    },
+    "date": "2026-12-31"
+  },
+  {
+    "teams": {
+      "team1": "Start today",
+      "team2": "Start Monday"
+    },
+    "hotTake": "January 1 is a terrible day to start a new habit.",
+    "puzzle": {
+      "category": "Video Game",
+      "answer": "Hades",
+      "difficulty": "easy"
+    },
+    "date": "2027-01-01"
+  },
+  {
+    "teams": {
+      "team1": "Walk and talk",
+      "team2": "Sit and talk"
+    },
+    "hotTake": "A walk is better with no destination.",
+    "puzzle": {
+      "category": "TV Show",
+      "answer": "Joe Pera Talks With You",
+      "difficulty": "hard"
+    },
+    "date": "2027-01-02"
+  },
+  {
+    "teams": {
+      "team1": "Follow the map",
+      "team2": "Take the side road"
+    },
+    "hotTake": "A good detour is better than most plans.",
+    "puzzle": {
+      "category": "Book",
+      "answer": "The Phantom Tollbooth",
+      "difficulty": "hard"
+    },
+    "date": "2027-01-03"
+  },
+  {
+    "teams": {
+      "team1": "Order the usual",
+      "team2": "Try something new"
+    },
+    "hotTake": "The best thing on a menu is often the plainest thing.",
+    "puzzle": {
+      "category": "Movie",
+      "answer": "Moonstruck",
+      "difficulty": "medium"
+    },
+    "date": "2027-01-04"
+  },
+  {
+    "teams": {
+      "team1": "Finish every book",
+      "team2": "Quit at page 50"
+    },
+    "hotTake": "A short book with a great ending beats a long book with a great premise.",
+    "puzzle": {
+      "category": "Book",
+      "answer": "Holes",
+      "difficulty": "easy"
+    },
+    "date": "2027-01-05"
   }
 ]
