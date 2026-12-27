@@ -32,13 +32,11 @@ export function ShareSummary({ team, hotTake, completionTime, onComplete, onNavi
 
   const handleCopy = async () => {
     const timeDisplay = completionTime === 'fail' ? 'FAIL' : formatTime(completionTime);
-    const summaryText = `startsh💩
+    const summaryText = `[startsh](<https://startsh.app>)💩
 
 🥇 ${team?.toUpperCase() || 'NO TEAM'}
 🔥 ${hotTake || 'NO RESPONSE'}
-⏱️ ${timeDisplay}
-
-[startsh.app](<https://startsh.app>)`;
+⏱️ ${timeDisplay}`;
     
     let copySuccessful = false;
     
