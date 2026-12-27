@@ -36,7 +36,9 @@ export function ShareSummary({ team, hotTake, completionTime, onComplete, onNavi
 
 🥇 ${team?.toUpperCase() || 'NO TEAM'}
 🔥 ${hotTake || 'NO RESPONSE'}
-⏱️ ${timeDisplay}`;
+⏱️ ${timeDisplay}
+
+[startsh.app](<https://startsh.app>)`;
     
     let copySuccessful = false;
     
